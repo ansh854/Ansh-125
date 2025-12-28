@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 🤍</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    min-height:100vh;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+    overflow:hidden;
+}
+
+/* PASSWORD SCREEN */
+.lock{
+    width:92%;
+    max-width:360px;
+    background:rgba(255,255,255,0.18);
+    backdrop-filter: blur(8px);
+    border-radius:20px;
+    padding:26px;
+    text-align:center;
+    box-shadow:0 20px 40px rgba(0,0,0,0.2);
+}
+.lock input{
+    width:100%;
+    padding:12px 16px;
+    border-radius:999px;
+    border:none;
+    outline:none;
+    margin-top:12px;
+}
+.lock button{
+    margin-top:14px;
+    padding:12px 20px;
+    border:none;
+    border-radius:999px;
+    background:#fff;
+    color:#ff5c8a;
+    font-weight:600;
+    cursor:pointer;
+}
+
+/* MAIN CARD */
+.box{
+    width:92%;
+    max-width:420px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter: blur(8px);
+    border-radius:20px;
+    padding:25px;
+    text-align:center;
+    box-shadow:0 20px 40px rgba(0,0,0,0.2);
+    position:relative;
+}
+.hidden{display:none}
+h2{font-weight:600}
+p{font-size:15px; line-height:1.6}
+
+.heart{
+    font-size:42px;
+    animation:beat 1.2s infinite;
+}
+@keyframes beat{
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.15)}
+}
+
+/* MUSIC BUTTON */
+.music-line{
+    font-size:13px;
+    opacity:.9;
+    margin-top:8px;
+}
+#musicBtn{
+    margin-top:6px;
+    padding:8px 18px;
+    border-radius:999px;
+    border:none;
+    background:#fff;
+    color:#ff5c8a;
+    font-weight:600;
+    cursor:pointer;
+}
+
+/* BUTTONS */
+.btns{
+    margin-top:18px;
+    position:relative;
+    height:90px;
+}
+button.opt{
+    padding:12px 22px;
+    border:none;
+    border-radius:999px;
+    font-size:15px;
+    cursor:pointer;
+    position:absolute;
+}
+.yes{
+    background:#fff;
+    color:#ff5c8a;
+    font-weight:600;
+    left:50%;
+    transform:translateX(-50%);
+}
+.no{
+    background:transparent;
+    border:2px solid #fff;
+    color:#fff;
+    left:10%;
+}
+
+/* HEART RAIN */
+.hearts span{
+    position:absolute;
+    top:-10px;
+    font-size:18px;
+    animation:fall linear forwards;
+}
+@keyframes fall{
+    to{transform:translateY(110vh); opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD -->
+<div class="lock" id="lock">
+    <div class="heart">🔐</div>
+    <h2>Just for You</h2>
+    <p>Hint: ek naam jo dil ke bahut kareeb hai 🤍</p>
+    <input id="pass" placeholder="Enter password"/>
+    <button onclick="unlock()">Unlock 🤍</button>
+</div>
+
+<!-- MAIN -->
+<div class="box hidden" id="main">
+    <div class="heart">🤍</div>
+
+    <p class="music-line">🎵 Thoda sa pyaar music ke saath… agar aap chahein</p>
+    <button id="musicBtn" onclick="toggleMusic()">🔊 Play Music</button>
+
+    <h2 id="question">Kya aap thoda sa time mujhe dena chahengi? 💭</h2>
+    <p id="text">Main bas dil se baat karna chahta hoon… bina ladayi, bina pressure.</p>
+
+    <div class="btns">
+        <button class="opt yes" onclick="next()">Yes 💖</button>
+        <button class="opt no" id="noBtn">No 🙈</button>
+    </div>
+</div>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- HEART RAIN -->
+<div class="hearts" id="hearts"></div>
+
+<script>
+/* PASSWORD */
+function unlock(){
+    const v=document.getElementById('pass').value.trim().toLowerCase();
+    if(v==='ansh'){     // change password here
+        lock.classList.add('hidden');
+        main.classList.remove('hidden');
+        music.play();
+        musicBtn.innerText="🔇 Pause Music";
+        heartRain();
+    }else{
+        alert("Thoda sa galat hai 🤍");
+    }
+}
+
+/* MUSIC TOGGLE */
+const music=document.getElementById("music");
+const musicBtn=document.getElementById("musicBtn");
+function toggleMusic(){
+    if(music.paused){
+        music.play();
+        musicBtn.innerText="🔇 Pause Music";
+    }else{
+        music.pause();
+        musicBtn.innerText="🔊 Play Music";
+    }
+}
+
+/* QUESTIONS FLOW */
+let step=0;
+const q=document.getElementById('question');
+const t=document.getElementById('text');
+function next(){
+    step++;
+    if(step===1){
+        q.innerText="Kya aap maanti ho ki mujhse galti hui thi? 😔";
+        t.innerText="Ansh ik mene kal mere gusse or jealousy ko glt tarike s dikhaya.";
+    }else if(step===2){
+        q.innerText="Ky aap mujhe ek mauka doge sudharne ka? 🤍";
+        t.innerText="Ansh m kosis kr rha hu ek acha bf bnne ki or m aaynda s ni kruga ye pls ansh .";
+    }else if(step===3){
+        q.innerText="Ansh I am really sorry ..pls muje maaf kr do last chance plsss 🌸";
+        t.innerText="Aap meri priority ho, par aapki freedom meri zimmedari hai.";
+    }else{
+        q.innerText="Thank you 🤍";
+        t.innerHTML="Bas itna kehna tha… <b>I’m really sorry.</b><br><br> Apki  yaad aa rahi hai 💖";
+        document.querySelector('.btns').style.display="none";
+    }
+}
+
+/* RUNNING NO BUTTON */
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseover",moveNo);
+noBtn.addEventListener("touchstart",moveNo);
+function moveNo(){
+    noBtn.style.left=(Math.random()*70)+"%";
+    noBtn.style.top=(Math.random()*40)+"px";
+    t.innerText="I Love u so much Chipkaliiiii 🤍";
+}
+
+/* HEART RAIN */
+function heartRain(){
+    setInterval(()=>{
+        const s=document.createElement("span");
+        s.innerText="💖";
+        s.style.left=Math.random()*100+"%";
+        s.style.animationDuration=(3+Math.random()*3)+"s";
+        document.getElementById("hearts").appendChild(s);
+        setTimeout(()=>s.remove(),6000);
+    },400);
+}
+</script>
+
+</body>
+</html>
